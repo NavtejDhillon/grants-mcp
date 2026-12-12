@@ -3,7 +3,7 @@
   "name": "io.github.NavtejDhillon/grants",
   "title": "Community Funding NZ",
   "description": "Search 380+ New Zealand community grant funders, deadlines and application questions. No login.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "websiteUrl": "https://www.alltoohuman.nz/grants/connect",
   "repository": {
     "url": "https://github.com/NavtejDhillon/grants-mcp",

@@ -1,15 +1,9 @@
 // Builders for PostgREST filter strings used inside .or(...). Values are
-// double-quoted so braces, quotes and backslashes in user text cannot reach
-// the filter grammar; % and _ are stripped first so they cannot act as
-// ilike wildcards.
+// double-quoted so braces, quotes and backslashes cannot reach the filter
+// grammar. Free text is not sent to the database at all: see match.ts.
 
 export function quoteValue(value: string): string {
   return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
-}
-
-/** Lowercased free text with wildcard and separator characters removed. */
-export function searchText(value: string): string {
-  return value.toLowerCase().replace(/[%_,.()*]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 /** Funders with no region list, an empty one, or a nationwide tag fund anywhere. */
